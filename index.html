@@ -6,7 +6,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0BAMAAADP4xsBAAAAGFBMVEX///////7/49z/iW//Wjf/Wjb/WjX/UiyxmTGsAAADIElEQVR42u2ZQU9TQRDHZ4oHL6+7Ww5cpIVK4sEWMC8cSUTC1RgjH89PYIgXL0YiiRyhLRW8WShyNd3dVqMeZDw0NW192Nlmq5d5x5e+X6azs//5zy7uwqyeHAha0IIWtKAFLWhBC1rQgha0oAX9X9C3bnhPbtKXqKdD23JhYlTnZhq0TWuT/3BaM+FoKu/byWibXujgZey1GGSw9bXgCqHqBasEOqcuFN2tM8urVQpFo2OiKTTXtMhGv3eBUSv2hvMiTxHkibmOZAEMH42nXDJuAQDVDT9q1Mzqo30AwO0bZCoLnVReAnS4xY32WV2zo77SruMMN9+tvSeX7GW83nruwXKjNq3DvGaL6oEnfpVYdZyprnP3M3688AG+B5TgD/WVbjMTkr+kwOouMhPSO9BhO8dnCndmri0F7krluXqNwfs9S7izcq3aoVHTDJXPSSsQtKDF4rAfw1GnqdA43pFRxUKr3PJo0OexojZ+Z330zZvGQhw0bSyOTZU719+ioLG32TRAbmg1a9uvoqDVQlMDzaVDFtX4ZMnFSIgGgN6dF1B41BiYik86TkIAgCp7bbjIrQ48Qr5gI6DRKYLe20sDdKwHgyNmTetTbXSqnChrff5yJElR0N2GdgDkP65Flyfs9FVDBU+73CmXrqNPu7RopcuMTmhmdlH3pR9zKjqaCn1z71d1bHT+gdMAqFaa8bfM2bo3RnVLf7XuwfJEBgmSim0DbhQHW4aWbYyoyQHg2Xa5nD78LU/dcx2lN9oEIPmyO9RlqPjOxED73uOmxp+1od7oiuh0BDQlh9V2P/zBq/R1JB+CRzod8yEn9+KgrT76POaedCxj5qkzK89Hs3Oqf54daRk4BC1oQU+QhInzDQftlZ5ivmFdQ1wF9x2semZCTOihqucmJNlyYeRsh5YZdbcUlGz0S+z7xqtlHxR0ocoe7pK0hOy40XSzHWtmb8TTsvPsexm7ssm/l4Fk3nXa3KjvPm0E+BBs7RzPc9Ehd2AAYGor3GRTzYQdxpnW1EdzEy2OARC9FrSgBS1oQQta0IIWtKAFLWhBC/rfoX8BK2DzkFgdmdIAAAAASUVORK5CYII=">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&icon_names=account_balance,account_balance_wallet,add,add_card,apartment,bolt,cake,card_giftcard,celebration,checkroom,chevron_left,chevron_right,child_care,close,construction,content_copy,credit_card,delete,devices,directions_bus,donut_large,download,edit,expand_more,family_restroom,fitness_center,flight,handyman,home,label,laptop_mac,local_bar,local_cafe,local_gas_station,local_laundry_service,local_taxi,medical_services,more_horiz,movie,north_east,park,payments,percent,pets,receipt_long,redeem,restaurant,savings,school,search,shield,shopping_bag,shopping_cart,south_east,spa,space_dashboard,sports_esports,star,storefront,subscriptions,track_changes,train,trending_up,tune,two_wheeler,undo,upload,volunteer_activism,wifi,work&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&icon_names=account_balance,account_balance_wallet,add,add_card,apartment,bolt,cake,card_giftcard,celebration,checkroom,chevron_left,chevron_right,child_care,close,cloud_done,cloud_off,cloud_sync,construction,content_copy,credit_card,delete,devices,directions_bus,donut_large,download,edit,expand_more,family_restroom,fitness_center,flight,handyman,home,label,laptop_mac,local_bar,local_cafe,local_gas_station,local_laundry_service,local_taxi,medical_services,more_horiz,movie,north_east,park,payments,percent,pets,receipt_long,redeem,restaurant,savings,school,search,shield,shopping_bag,shopping_cart,south_east,spa,space_dashboard,sports_esports,star,storefront,subscriptions,sync,track_changes,train,trending_up,tune,two_wheeler,undo,upload,volunteer_activism,wifi,work&display=block" rel="stylesheet">
 <style>
 /* VOICE: a polished personal-finance app; calm, precise, figures first
    IDEA: a banking app's home screen — a dark balance card, then where the money went
@@ -170,6 +170,10 @@ details summary::after{content:'+';font-size:22px;color:var(--mu)}details[open] 
 .pc button.on{border-color:var(--acc)}.pc .ic{font-size:19px}
 .rr{display:flex;align-items:center;gap:10px;white-space:nowrap;margin-top:10px}.rr input{flex:1}
 .err{color:var(--neg);font-size:14px;font-weight:600;min-height:1.3em}
+.nag{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:color-mix(in srgb,var(--acc) 12%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);border-radius:16px;padding:12px 14px;margin-bottom:16px}
+.nag p{flex:1 1 200px;font-weight:600}.nag>.ic{color:var(--acc)}
+.steps{margin:0 0 4px;padding-left:20px;color:var(--mu);font-size:14px}.steps li{margin-bottom:6px}.steps a{color:var(--acc);font-weight:700}
+.sst{display:flex;gap:8px;align-items:center;font-weight:600}.sst .ic{color:var(--pos)}.sst.bad .ic{color:var(--neg)}
 .act{position:sticky;bottom:0;background:var(--card);display:flex;gap:10px;padding:12px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--ln);margin-top:4px}
 .act .pri{margin-left:auto;min-width:9em}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 6px 6px 18px;display:flex;gap:14px;align-items:center;z-index:60;box-shadow:0 10px 30px #0006;font-weight:600;max-width:calc(100% - 32px)}
@@ -222,6 +226,7 @@ details summary::after{content:'+';font-size:22px;color:var(--mu)}details[open] 
   </div>
 
   <section data-view="home">
+    <div class="nag" id="nag" hidden><span class="ic">download</span><p id="nagt"></p><button class="btn pri" id="nagb">Back up now</button><button class="btn" id="nagl">Later</button></div>
     <div class="hero">
       <div><p class="cap" id="hcap">Spent</p><p class="big" id="hbig">—</p><span class="delta" id="hdel" hidden></span></div>
       <div class="ring" id="ring" hidden></div>
@@ -276,6 +281,11 @@ details summary::after{content:'+';font-size:22px;color:var(--mu)}details[open] 
       <div class="card"><h2>Your categories</h2><p class="hint" style="margin:4px 0 14px">38 categories are built in. Add your own here.</p>
         <div class="chips" id="cc"></div>
         <form class="row" id="cf"><input id="cn" placeholder="Category name" maxlength="32" aria-label="Category name"><select id="ct" aria-label="Type"><option value="exp">Expense</option><option value="inc">Income</option></select><select id="ci" aria-label="Icon"></select><button class="btn pri">Add</button></form></div>
+      <div class="card" id="synccard"><h2>Cloud sync</h2><p class="hint" style="margin:4px 0 14px">Saves a copy of your data to a <b>private</b> GitHub Gist after every change. If you delete the app or change phones, connect again and everything comes back.</p>
+        <div id="syncoff"><ol class="steps"><li><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Ledger%20sync" target="_blank" rel="noopener">Create a GitHub token</a> — only the <b>gist</b> box should be ticked. Set Expiration to <b>No expiration</b>, then tap Generate token.</li><li>Copy the token and paste it below.</li></ol>
+          <div class="row"><input id="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ghp_…" aria-label="GitHub token"><button class="btn pri" id="tokb"><span class="ic">cloud_sync</span>Connect</button></div></div>
+        <div id="syncon" hidden><p class="sst" id="sstw"><span class="ic" id="ssti">cloud_done</span><span id="sst"></span></p><div class="row"><button class="btn" id="syncnow"><span class="ic">sync</span>Sync now</button><button class="btn danger" id="syncx">Disconnect</button></div></div>
+        <p class="hint" id="synmsg"></p></div>
       <div class="card"><h2>Backup &amp; restore</h2><p class="hint" style="margin:4px 0 14px">Save a backup file to Files or iCloud Drive now and then. In the Home Screen app your data lives only on that phone, so deleting the app deletes it.</p>
         <div class="row" style="margin-top:0"><button class="btn pri" id="bk"><span class="ic">download</span>Save backup</button><button class="btn" id="rsb"><span class="ic">upload</span>Restore</button></div>
         <input type="file" id="rsf" accept=".json,application/json" hidden><p class="hint" id="bkst"></p></div>
@@ -358,28 +368,28 @@ function daysIn(p){const n=new Date(),t=ds(n);
 const LS='expense-ledger.v1';
 const setSync=t=>{$('#sync').textContent=t;$('#st2').textContent=t};
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j){S={...S,...j.S};E=j.E||[]}}catch(x){}if(!S.baseChosen)S.base='SGD'}
-function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({S,E}))}catch(x){}}
+function saveLocal(nosync){try{localStorage.setItem(LS,JSON.stringify({S,E}))}catch(x){}if(!nosync)syncSoon()}
 function useLocal(){if(mode)return;mode='local';loadLocal();setSync('Stored only on this device. Works offline.');renderSet();render()}
 function snap(s){mode='db';const docs=(s&&s.docs)||(Array.isArray(s)?s:[]);const nE=[];let cfg=null;
   for(const d of docs){const v=typeof d.data==='function'?d.data():(d.data||d);if(!v)continue;const id=String(d.id||'');
     if(id==='cfg')cfg=v;else if(id.startsWith('x_')&&v.id)nE.push(v)}
   if(cfg)S={...S,...cfg,rates:cfg.rates||{},cats:cfg.cats||[],budgets:cfg.budgets||{}};
   if(!S.baseChosen)S.base='SGD';
-  E=nE;setSync('Synced privately to your Claude account');$('#bk').closest('.card').hidden=true;
+  E=nE;setSync('Synced privately to your Claude account');$('#bk').closest('.card').hidden=true;$('#synccard').hidden=true;
   if(view!=='manage'||!$('[data-view=manage]').contains(document.activeElement))renderSet();render()}
 async function init(){route();renderSet();render();
-  if(!(window.claude&&claude.use)){useLocal();bkInfo();try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(x){}
+  if(!(window.claude&&claude.use)){useLocal();bkInfo();showSync();if(SY)syncNow();addEventListener('online',syncSoon);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncSoon()});try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(x){}
     if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});return}
   const t=setTimeout(useLocal,10000);
   try{const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u)throw 0;
     const id=await u.id();col=d.collection('data/users/'+id);
     col.onSnapshot(s=>{clearTimeout(t);snap(s)},()=>{clearTimeout(t);useLocal()})}
   catch(x){clearTimeout(t);useLocal()}}
-async function put(e,quiet){const i=E.findIndex(x=>x.id===e.id);if(i<0)E.push(e);else E[i]=e;if(!quiet)render();
+async function put(e,quiet){e={...e,u:Date.now()};if(S.del&&S.del[e.id]){S.del={...S.del};delete S.del[e.id]}const i=E.findIndex(x=>x.id===e.id);if(i<0)E.push(e);else E[i]=e;if(!quiet)render();
   if(mode==='db'){try{await col.doc('x_'+e.id).set(e)}catch(x){toast('Couldn’t save — please try again.')}}else saveLocal()}
-async function del(e){E=E.filter(x=>x.id!==e.id);render();
+async function del(e){E=E.filter(x=>x.id!==e.id);S.del={...(S.del||{}),[e.id]:Date.now()};render();
   if(mode==='db'){try{await col.doc('x_'+e.id).delete()}catch(x){toast('Couldn’t delete — please try again.')}}else saveLocal()}
-let cT;function saveCfg(){clearTimeout(cT);cT=setTimeout(async()=>{if(mode==='db'){try{await col.doc('cfg').set(JSON.parse(JSON.stringify(S)))}catch(x){toast('Couldn’t save settings.')}}else saveLocal()},500)}
+let cT;function saveCfg(){S.cu=Date.now();clearTimeout(cT);cT=setTimeout(async()=>{if(mode==='db'){try{await col.doc('cfg').set(JSON.parse(JSON.stringify(S)))}catch(x){toast('Couldn’t save settings.')}}else saveLocal()},500)}
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* routing */
@@ -425,7 +435,7 @@ function render(){
   const fmx=Math.max(...fl.map(x=>x.v),0);$('#flp').textContent=fmx?'Peak '+fmt(fmx):'';
   $('#flow').innerHTML=fl.map(x=>`<button class="${x.now?'now':''}${x.v?'':' zero'}" ${x.m?`data-mon="${x.k}"`:''} title="${esc((x.m?mName(x.k):new Date(x.k+'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'short'}))+': '+fmt(x.v))}" aria-label="${esc(x.k+': '+fmt(x.v))}"><i style="height:${fmx?Math.max(x.v/fmx*100,x.v?2:1).toFixed(1):1}%"></i></button>`).join('');
   $('#flax').innerHTML=fl.map(x=>`<span>${x.show?esc(x.l):''}</span>`).join('');
-  renderEntries(P,p);renderInsights(P,ex,inc,spent,earned,PP,pex,pspent,p,dn);renderBudgets()}
+  renderEntries(P,p);renderInsights(P,ex,inc,spent,earned,PP,pex,pspent,p,dn);renderBudgets();checkNag()}
 
 const svg=$('#dn');
 function drawDonut(){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const tot=DN.reduce((s,x)=>s+x[1],0);
@@ -585,6 +595,52 @@ $('#rsf').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new File
   const have=new Set(E.map(e=>e.id));let n=0;j.entries.forEach(e=>{if(e&&e.id&&e.d&&e.a>0&&!have.has(e.id)){E.push(e);n++}});
   if(j.settings&&typeof j.settings==='object'){const o=j.settings;S={...S,base:o.base||S.base,budget:S.budget||o.budget||0,budgets:{...(o.budgets||{}),...(S.budgets||{})},rates:{...(o.rates||{}),...(S.rates||{})},cats:(S.cats||[]).concat((o.cats||[]).filter(c=>!(S.cats||[]).some(x=>x.n===c.n)))}}
   saveLocal();renderSet();render();bkInfo();toast('Restored '+n+' new '+(n===1?'entry':'entries'))}catch(x){toast('That file isn’t a Ledger backup')}ev.target.value=''};r.readAsText(f)};
+/* cloud sync: private GitHub Gist */
+const SK='ledger.sync',GF='ledger-data.json',GD='Ledger app data (private)';
+let SY=null;try{SY=JSON.parse(localStorage.getItem(SK)||'null')}catch(x){}
+const saveSY=()=>{try{SY?localStorage.setItem(SK,JSON.stringify(SY)):localStorage.removeItem(SK)}catch(x){}};
+async function gh(path,opt={}){const r=await fetch('https://api.github.com'+path,{...opt,cache:'no-store',headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+SY.token,'X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+  if(r.status===401||r.status===403)throw new Error('auth');if(!r.ok)throw new Error('http '+r.status);return r.status===204?null:r.json()}
+const snapshot=()=>({app:'ledger',version:2,updated:new Date().toISOString(),settings:S,entries:E});
+function merge(rem){if(!rem||!Array.isArray(rem.entries))return false;const before=JSON.stringify([S,E]),rs=rem.settings||{},old=Date.now()-180*864e5;
+  const dl={};for(const src of [rs.del||{},S.del||{}])for(const [k,v] of Object.entries(src))if(v>old)dl[k]=Math.max(dl[k]||0,v);
+  const m=new Map();for(const e of rem.entries.concat(E)){if(!e||!e.id)continue;const o=m.get(e.id);if(!o||(e.u||e.ts||0)>=(o.u||o.ts||0))m.set(e.id,e)}
+  E=[...m.values()].filter(e=>!(dl[e.id]&&dl[e.id]>=(e.u||e.ts||0)));
+  const lb=Math.max(S.lastBackup||0,rs.lastBackup||0);if((rs.cu||0)>(S.cu||0))S={...S,...rs};S.del=dl;if(lb)S.lastBackup=lb;
+  return JSON.stringify([S,E])!==before}
+async function findGist(){for(let p=1;p<=5;p++){const l=await gh('/gists?per_page=100&page='+p);const g=l.find(x=>x.files&&x.files[GF]);if(g)return gh('/gists/'+g.id);if(l.length<100)break}return null}
+let syT,syBusy=false,syAgain=false;
+function syncSoon(){if(!SY||mode!=='local')return;clearTimeout(syT);syT=setTimeout(syncNow,1500)}
+async function syncNow(){if(!SY||mode!=='local')return;if(syBusy){syAgain=true;return}syBusy=true;showSync('Syncing…');
+  try{let g=null;if(SY.gist){try{g=await gh('/gists/'+SY.gist)}catch(x){if(x.message==='auth')throw x}}
+    if(!g)g=await findGist();
+    if(g){const f=g.files&&g.files[GF];let txt=f&&f.content;if(f&&f.truncated&&f.raw_url)txt=await (await fetch(f.raw_url,{cache:'no-store'})).text();
+      let rem=null;try{rem=JSON.parse(txt||'null')}catch(x){}
+      if(merge(rem)){saveLocal(1);renderSet();render();bkInfo()}
+      SY.gist=g.id;await gh('/gists/'+g.id,{method:'PATCH',body:JSON.stringify({files:{[GF]:{content:JSON.stringify(snapshot())}}})})}
+    else{const n=await gh('/gists',{method:'POST',body:JSON.stringify({description:GD,public:false,files:{[GF]:{content:JSON.stringify(snapshot())}}})});SY.gist=n.id}
+    if(SY){SY.last=Date.now();SY.err='';saveSY()}}
+  catch(x){if(SY){SY.err=x.message==='auth'?'GitHub didn’t accept the token — it may have expired. Disconnect, then connect a new one.':(navigator.onLine?'Couldn’t reach GitHub — will try again.':'Offline — will sync when you’re back online.');saveSY()}}
+  finally{syBusy=false;showSync();if(syAgain){syAgain=false;syncSoon()}}}
+const ago=t=>{const s=(Date.now()-t)/1000;return s<60?'just now':s<3600?Math.round(s/60)+' min ago':s<86400?Math.round(s/3600)+' h ago':new Date(t).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})};
+function showSync(msg){const on=!!SY;$('#syncoff').hidden=on;$('#syncon').hidden=!on;
+  if(on){const bad=!msg&&!!SY.err;$('#sst').textContent=msg||(SY.err?SY.err:SY.last?'Synced '+ago(SY.last)+(SY.user?' · '+SY.user:''):'Connected');$('#sstw').classList.toggle('bad',bad);$('#ssti').textContent=bad?'cloud_off':'cloud_done'}
+  if(mode==='local')setSync(on?(SY.err?'Stored on this device · sync paused':'Stored on this device · synced to your private Gist'):'Stored only on this device. Works offline.');checkNag()}
+$('#tokb').onclick=async()=>{const t=$('#tok').value.trim();if(!t)return $('#synmsg').textContent='Paste your token first.';
+  SY={token:t};$('#synmsg').textContent='Connecting…';
+  try{const u=await gh('/user');SY.user=u.login}catch(x){SY=null;saveSY();$('#synmsg').textContent=x.message==='auth'?'That token didn’t work. Check you copied all of it and ticked “gist”.':'Couldn’t reach GitHub. Check your connection and try again.';return}
+  saveSY();$('#tok').value='';$('#synmsg').textContent='';await syncNow();toast(SY&&!SY.err?'Cloud sync is on · '+E.length+' entries':'Connected — sync will finish shortly')};
+$('#syncnow').onclick=()=>syncNow();
+let sxArm=0;$('#syncx').onclick=ev=>{const b=ev.currentTarget;if(!sxArm){sxArm=1;b.textContent='Tap again to disconnect';setTimeout(()=>{sxArm=0;b.textContent='Disconnect'},4000);return}
+  sxArm=0;b.textContent='Disconnect';SY=null;saveSY();showSync();toast('Cloud sync off · your Gist copy stays on GitHub')};
+/* backup reminder */
+function checkNag(){const n=$('#nag');if(!n)return;if(mode!=='local'||!E.length){n.hidden=true;return}
+  let sn=0;try{sn=+localStorage.getItem('ledger.snooze')||0}catch(x){}
+  const lim=(SY&&!SY.err?30:7)*864e5,last=S.lastBackup||0,now=Date.now();
+  if(now-last<lim||now<sn){n.hidden=true;return}
+  n.hidden=false;$('#nagt').textContent=last?`Your last backup file was ${Math.floor((now-last)/864e5)} days ago. Save a fresh one to iCloud Drive.`:'You haven’t saved a backup file yet. Save one to iCloud Drive to keep your entries safe.'}
+$('#nagb').onclick=()=>$('#bk').click();
+$('#nagl').onclick=()=>{try{localStorage.setItem('ledger.snooze',String(Date.now()+864e5))}catch(x){}$('#nag').hidden=true};
 init();
 }
 </script>
