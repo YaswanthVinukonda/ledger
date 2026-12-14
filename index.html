@@ -446,6 +446,8 @@ main::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 .donut circle.s{stroke-linecap:butt}
 .biorow{display:flex;align-items:center;gap:12px;padding:12px 0 4px}.biorow .et{flex:1;min-width:0}.biorow .et b{display:block;font-size:15px}.biorow .et small{display:block;color:var(--mu);font-size:13px}
 .lk .bio{margin:4px auto 10px;background:var(--accf)!important;color:#1a1206!important;min-height:48px;padding:0 22px;border-radius:24px;font-weight:700}
+.tile.cur{font-size:12px;font-weight:800;letter-spacing:.02em}
+.cgh{display:flex!important;justify-content:space-between;gap:10px;padding:14px 2px 6px!important;font-size:13px;font-weight:700;color:var(--mu);border:0!important}.cgh::before{display:none!important}.cgh span:last-child{color:var(--ink)}
 </style></head><body>
 <header class="nb" id="nb"><button class="nbt" id="nbt" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="area"><span id="nbl">Expenses</span><span class="ic">expand_more</span></button><a class="icb" href="#manage" aria-label="Settings"><span class="ic">tune</span></a></header>
 <div class="app">
@@ -494,7 +496,7 @@ main::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
   <section data-view="invest" hidden>
     <div class="nag" id="mnag" hidden><span class="ic">event</span><p id="mnagt"></p><a class="btn" href="#bills">See details</a></div>
     <div class="hero">
-      <div><p class="cap">Portfolio value</p><p class="big" id="ibig">—</p><span class="delta" id="idel" hidden></span></div>
+      <div><p class="cap" id="icap">Portfolio value</p><p class="big" id="ibig">—</p><span class="delta" id="idel" hidden></span></div>
       <div class="hbar" id="ihbar"></div>
       <div class="hs"><div><span>Invested</span><b id="iinv"></b></div><div><span>Gain / loss</span><b id="igain"></b></div><div><span>Holdings</span><b id="icnt"></b></div></div>
     <nav class="qa" aria-label="Quick actions"><button data-qa="inv" type=button><span class="qi"><span class="ic">add</span></span>Add</button><button data-qa="live" type=button><span class="qi"><span class="ic">sync</span></span>Live prices</button><a href="#holdings"><span class="qi"><span class="ic">format_list_bulleted</span></span>Holdings</a><a href="#targets"><span class="qi"><span class="ic">flag</span></span>Targets</a></nav>
@@ -508,6 +510,7 @@ main::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
         <a class="hint" id="isoldln" href="#holdings" data-itab="sold" hidden style="display:block;text-decoration:none;margin:10px 4px 0"></a>
         <button class="btn" data-newinv="1" style="margin-top:12px;width:100%"><span class="ic">add</span>Add investment</button></div>
     </div>
+    <div class="card" id="icurc" style="margin-top:18px" hidden><div class="ch"><h2>By currency</h2><span class="mu">Each in its own currency</span></div><ul class="ls" id="icurl"></ul></div>
     <div class="card" style="margin-top:18px"><div class="ch"><h2>Portfolio over time</h2><span class="mu" id="iphp"></span></div><div class="cols" id="iph"></div><div class="axis" id="iphax"></div><p class="hint">A snapshot is saved each month automatically.</p></div>
     <p class="inote">Crypto, gold and silver holdings with a quantity update from live prices in the Home Screen app. Edit other holdings to update their value.</p>
   </section>
@@ -754,7 +757,7 @@ const allInv=()=>I;let itab='act';
 const rlz=x=>x.sold?conv2(x.sold.amt,x.c)+incOf(x)/rate(x.c)*rate(S.base)-iinv(x):0;
 function isconv(){const el=$('#isconv');if(!el)return;const a=num($('#iamt').value),sa=num($('#isa').value),c=$('#icur').value;if(!(sa>=0)||!$('#isa').value.trim()||!(a>0)){el.textContent='';return}const g=sa-a;el.innerHTML=`Realized <span class="${g>0?'pos':g<0?'neg':''}">${g>=0?'+':'−'}${esc(fmt(Math.abs(g),c))} (${Math.abs(g/a*100).toFixed(1)}%)</span>`}
 function rowS(x){const t=ity(x),r=rlz(x),a=iinv(x),pc=a>0?r/a*100:0,cl=r>0?'pos':r<0?'neg':'mu',held=x.d&&x.sold.d?heldFor(x.d,x.sold.d):'';
-  return`<li><button class="er" data-ied="${esc(x.id)}">${itile(t)}<span class="et"><b>${esc(x.name)}</b><small>${esc(['Sold '+fdate(x.sold.d,x.sold.d.slice(0,4)===String(new Date().getFullYear())?{day:'numeric',month:'short'}:{month:'short',year:'numeric'}),held?'held '+held:'',t].filter(Boolean).join(' · '))}</small></span><span class="ev"><b>${esc(fmt(conv2(x.sold.amt,x.c)))}</b><small class="${cl}"><span class="ga">${r>=0?'+':'−'}${esc(fmt(Math.abs(r)))} · </span>${r>=0?'▲':'▼'} ${Math.abs(pc).toFixed(1)}%</small></span></button><button class="icb" data-ied="${esc(x.id)}" aria-label="Edit ${esc(x.name)}"><span class="ic">edit</span></button></li>`}
+  return`<li><button class="er" data-ied="${esc(x.id)}">${itile(t)}<span class="et"><b>${esc(x.name)}</b><small>${esc(['Sold '+fdate(x.sold.d,x.sold.d.slice(0,4)===String(new Date().getFullYear())?{day:'numeric',month:'short'}:{month:'short',year:'numeric'}),held?'held '+held:'',t].filter(Boolean).join(' · '))}</small></span><span class="ev"><b>${esc(fmt(+x.sold.amt||0,x.c))}</b><small class="${cl}"><span class="ga">${r>=0?'+':'−'}${esc(fmt(Math.abs(r)/rate(S.base)*rate(x.c),x.c))} · </span>${r>=0?'▲':'▼'} ${Math.abs(pc).toFixed(1)}%</small></span></button><button class="icb" data-ied="${esc(x.id)}" aria-label="Edit ${esc(x.name)}"><span class="ic">edit</span></button></li>`}
 function heldFor(a,b){const d1=new Date(a+'T00:00'),d2=new Date(b+'T00:00');let m=(d2.getFullYear()-d1.getFullYear())*12+d2.getMonth()-d1.getMonth();if(d2.getDate()<d1.getDate())m--;if(m<1){const dd=Math.max(0,Math.round((d2-d1)/864e5));return dd+' day'+(dd===1?'':'s')}const y=Math.floor(m/12),mm=m%12;return (y?y+'y ':'')+(mm?mm+'m':'').trim()}
 let iT='Equities',ied=null,isel='',IDN=[];
 const itIcon=t=>(ITYPES.find(x=>x[0]===(TMAP[t]||t))||ITYPES[ITYPES.length-1])[1];
@@ -956,17 +959,20 @@ function ring(svg,DN,sel,attr){const W=svg.clientWidth,H=svg.clientHeight;if(!W|
   svg.innerHTML=o}
 const ro=new ResizeObserver(drawDonut);ro.observe(svg);
 const isvg=$('#idn'),iro=new ResizeObserver(()=>ring(isvg,IDN,isel,'isel'));iro.observe(isvg);
-const ival=x=>(+x.val>=0&&x.val!==''&&x.val!=null?+x.val:+x.inv||0)/rate(x.c)*rate(S.base),iinv=x=>invOf(x)/rate(x.c)*rate(S.base);
+const nval=x=>(+x.val>=0&&x.val!==''&&x.val!=null?+x.val:+x.inv||0),ival=x=>nval(x)/rate(x.c)*rate(S.base),iinv=x=>invOf(x)/rate(x.c)*rate(S.base);
 function renderInv(){
   const IALL=allInv(),I=IALL.filter(x=>!x.sold),SOLD=IALL.filter(x=>x.sold);
   const tot=I.reduce((s,x)=>s+ival(x),0),inv=I.reduce((s,x)=>s+iinv(x),0),g=tot-inv;
-  $('#ibig').textContent=fmt(tot);
+  $('#ibig').textContent=fmt(tot);{const mc=new Set(I.map(x=>x.c));$('#icap').textContent=mc.size>1||(mc.size===1&&!mc.has(S.base))?'Portfolio value in '+S.base:'Portfolio value'}
   const d=$('#idel');if(inv>0){const r=g/inv;d.hidden=false;d.className='delta '+(r>0.0005?'good':r<-0.0005?'bad':'');d.innerHTML=`<span class="ic">${g>=0?'north_east':'south_east'}</span>${g>=0?'+':'−'}${esc(fmt(Math.abs(g)))} · ${(Math.abs(r)*100).toFixed(1)}% ${g>=0?'gain':'loss'}`}else d.hidden=true;
   $('#iinv').textContent=fmt(inv);const ig=$('#igain');ig.textContent=(g>0?'+':g<0?'−':'')+fmt(Math.abs(g));ig.className=g>0?'pos':g<0?'neg':'';$('#icnt').textContent=String(I.length);
   const m={};I.forEach(x=>{m[ity(x)]=(m[ity(x)]||0)+ival(x)});const sl=Object.entries(m).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);if(isel&&!m[isel])isel='';
   IDN=sl.map(([k,v])=>[k,v,itColor(k)]);heroBar($('#ihbar'),IDN);$('#ide').hidden=tot>0;$('#idc').hidden=!(tot>0);
   $('#idc').innerHTML=isel?`<span>${esc(isel)}</span><b>${esc(fmt(m[isel]))}</b><span>${Math.round(m[isel]/tot*100)}% of portfolio</span>`:`<span>Portfolio</span><b>${esc(fmt(tot))}</b><span>${sl.length} ${sl.length===1?'type':'types'}</span>`;
   ring(isvg,IDN,isel,'isel');
+  {const cm={};I.forEach(x=>{const o=cm[x.c]=cm[x.c]||{v:0,a:0,b:0,n:0};o.v+=nval(x);o.a+=invOf(x);o.b+=ival(x);o.n++});const ck=Object.keys(cm).sort((a,b)=>cm[b].b-cm[a].b);
+   $('#icurc').hidden=!(ck.length>1||(ck[0]&&ck[0]!==S.base));
+   $('#icurl').innerHTML=ck.map(c=>{const o=cm[c],gg=o.v-o.a,pc=o.a>0?gg/o.a*100:0,cl=gg>0?'pos':gg<0?'neg':'mu';return `<li><div class="er" style="cursor:default"><span class="tile cur" style="--c:var(--acc)">${esc(c)}</span><span class="et"><b>${esc(CUR[c]?CUR[c][0]:c)}</b><small>${c!==S.base?'≈ '+esc(fmt(o.b))+' · ':''}${Math.round(o.b/(tot||1)*100)}% · ${o.n} ${o.n===1?'holding':'holdings'}</small></span><span class="ev"><b>${esc(fmt(o.v,c))}</b><small class="${cl}">${gg>=0?'▲':'▼'} ${esc(fmt(Math.abs(gg),c))} · ${Math.abs(pc).toFixed(1)}%</small></span></div></li>`}).join('')}
   $('#ileg').innerHTML=sl.map(([k,v])=>`<button class="lg${isel===k?' on':''}" data-isel="${esc(k)}">${itile(k,1)}<span class="n">${esc(k)}<span class="p">${v/tot<.01?'<1':Math.round(v/tot*100)}% of portfolio</span></span><span class="v">${esc(fmt(v))}</span></button>`).join('');
   const gp=x=>{const a=iinv(x);return a>0?(ival(x)-a)/a:0};
   const empty=msg=>`<li style="display:block"><div class="none"><span class="tile" style="--c:var(--acc)"><span class="ic">trending_up</span></span><p>${msg}</p></div></li>`;
@@ -981,7 +987,10 @@ function renderInv(){
   const L=POOL.filter(x=>(!ft2||ity(x)===ft2)&&(!qq||[x.name,x.sym,x.plat,x.ex,ity(x),x.n].join(' ').toLowerCase().includes(qq))).sort((a,b)=>so==='name'?a.name.localeCompare(b.name):so==='gain'?gpx(b)-gpx(a):so==='loss'?gpx(a)-gpx(b):so==='new'?(itab==='sold'?(b.sold.d||'').localeCompare(a.sold.d||''):(b.ts||0)-(a.ts||0)):vx(b)-vx(a));
   const lv=L.reduce((s,x)=>s+vx(x),0),lr=L.reduce((s,x)=>s+rlz(x),0);
   $('#ihc').textContent=L.length?(itab==='sold'?`${L.length} sold · received ${fmt(lv)} · realized ${lr>=0?'+':'−'}${fmt(Math.abs(lr))}`:`${L.length} ${L.length===1?'holding':'holdings'} · ${fmt(lv)}`):'';
-  $('#ilist2').innerHTML=L.length?L.map(x=>x.sold?rowS(x):rowI(x)).join(''):empty(itab==='sold'?(SOLD.length?'No sold holdings match.':'Nothing sold yet. Open a holding and fill in the Sold section when you sell it.'):I.length?'No holdings match.':'No investments yet — add your first one.');
+  const nv2=x=>x.sold?(+x.sold.amt||0):nval(x),cs=[...new Set(L.map(x=>x.c))];
+  const cgrp=cs.length>1||(cs[0]&&cs[0]!==S.base);
+  if(cgrp)cs.sort((a,b)=>a===S.base?-1:b===S.base?1:L.filter(x=>x.c===b).reduce((s,x)=>s+vx(x),0)-L.filter(x=>x.c===a).reduce((s,x)=>s+vx(x),0));
+  $('#ilist2').innerHTML=L.length?(cgrp?cs.map(c=>{const G=L.filter(x=>x.c===c);return `<li class="cgh"><span>${esc(c)} · ${esc(CUR[c]?CUR[c][0]:c)} · ${G.length}</span><span>${esc(fmt(G.reduce((s,x)=>s+nv2(x),0),c))}</span></li>`+G.map(x=>x.sold?rowS(x):rowI(x)).join('')}).join(''):L.map(x=>x.sold?rowS(x):rowI(x)).join('')):empty(itab==='sold'?(SOLD.length?'No sold holdings match.':'Nothing sold yet. Open a holding and fill in the Sold section when you sell it.'):I.length?'No holdings match.':'No investments yet — add your first one.');
   const rz=SOLD.reduce((s,x)=>s+rlz(x),0),sl2=$('#isoldln');sl2.hidden=!SOLD.length;if(SOLD.length)sl2.innerHTML=`${SOLD.length} sold ${SOLD.length===1?'holding':'holdings'} · realized <b class="${rz>=0?'pos':'neg'}">${rz>=0?'+':'−'}${esc(fmt(Math.abs(rz)))}</b> · View →`;
   /* insights */
   const byv=I.slice().sort((a,b)=>ival(b)-ival(a)),wg=I.filter(x=>iinv(x)>0).sort((a,b)=>gp(b)-gp(a)),best=wg[0],worst=wg[wg.length-1],r=inv>0?g/inv:0;
@@ -1009,9 +1018,9 @@ function renderInv(){
     const msg=tot<=0?'Add investments to compare':Math.abs(cur-tp)<1?'On target':diff>0?'Add '+fmt(diff)+' to reach target':fmt(-diff)+' over target';
     return`<div class="tr">${itile(k,1)}<span><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(k)}</b><small class="${tot<=0||Math.abs(cur-tp)<1?'mu':diff>0?'mu':'neg'}" style="font-size:13px">Now ${cur.toFixed(1)}% · ${esc(msg)}</small></span><input data-itg="${esc(k)}" inputmode="decimal" value="${tp}" aria-label="Target percent for ${esc(k)}"><button class="icb" data-rmt="${esc(k)}" aria-label="Remove target for ${esc(k)}"><span class="ic">close</span></button><span class="tb"><i style="width:${Math.min(cur,100).toFixed(1)}%;background:${itColor(k)}"></i><u style="left:${Math.min(tp,100)}%" title="Target ${tp}%"></u></span></div>`}).join(''):'<p class="mu" style="margin-bottom:4px">No targets yet. For example: Equities 50%, Gold 15%, Real estate 30%, Silver 5%.</p>';
   $('#itype').innerHTML=ITYPES.map(x=>x[0]).filter(t=>!(t in T)).map(t=>`<option>${esc(t)}</option>`).join('')}
-function rowI(x){const v=ival(x),a=iinv(x),gg=v-a,pc=a>0?gg/a*100:0,cl=gg>0?'pos':gg<0?'neg':'mu';
+function rowI(x){const v=nval(x),a=invOf(x),gg=v-a,pc=a>0?gg/a*100:0,cl=gg>0?'pos':gg<0?'neg':'mu';
   const t=ity(x),h=IHINT[t]||IHINT.Other,qs=x.qty?(h[2]==='%'?x.qty+'%':(+x.qty).toLocaleString()+(h[2]?' '+h[2]:'')):'';
-  return`<li><button class="er" data-ied="${esc(x.id)}">${itile(t)}<span class="et"><b>${esc(x.name)}</b><small>${esc([t,qs,x.sym,x.ex?x.ex.split(' · ')[0]:'',x.plat].filter(Boolean).join(' · '))}${x.c!==S.base?' · '+esc(x.c):''}${x.live&&!x.manual?' · live':''}${x.mat?' · matures '+esc(new Date(x.mat+'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'short'})):''}</small></span><span class="ev"><b>${esc(fmt(v))}</b><small class="${cl}"><span class="ga">${gg>=0?'+':'−'}${esc(fmt(Math.abs(gg)))} · </span>${gg>=0?'▲':'▼'} ${Math.abs(pc).toFixed(1)}%</small></span></button><button class="icb" data-ied="${esc(x.id)}" aria-label="Edit ${esc(x.name)}"><span class="ic">edit</span></button></li>`}
+  return`<li><button class="er" data-ied="${esc(x.id)}">${itile(t)}<span class="et"><b>${esc(x.name)}</b><small>${x.c!==S.base?'≈ '+esc(fmt(ival(x)))+' · ':''}${esc([t,qs,x.sym,x.ex?x.ex.split(' · ')[0]:'',x.plat].filter(Boolean).join(' · '))}${x.live&&!x.manual?' · live':''}${x.mat?' · matures '+esc(new Date(x.mat+'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'short'})):''}</small></span><span class="ev"><b>${esc(fmt(v,x.c))}</b><small class="${cl}"><span class="ga">${gg>=0?'+':'−'}${esc(fmt(Math.abs(gg),x.c))} · </span>${gg>=0?'▲':'▼'} ${Math.abs(pc).toFixed(1)}%</small></span></button><button class="icb" data-ied="${esc(x.id)}" aria-label="Edit ${esc(x.name)}"><span class="ic">edit</span></button></li>`}
 
 function renderEntries(P,p){
   const all=[...new Set(cats('exp').map(x=>x[0]).concat(cats('inc').map(x=>x[0]),E.map(e=>e.cat)))];
