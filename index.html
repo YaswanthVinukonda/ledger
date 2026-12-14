@@ -758,7 +758,7 @@ function rowS(x){const t=ity(x),r=rlz(x),a=iinv(x),pc=a>0?r/a*100:0,cl=r>0?'pos'
 function heldFor(a,b){const d1=new Date(a+'T00:00'),d2=new Date(b+'T00:00');let m=(d2.getFullYear()-d1.getFullYear())*12+d2.getMonth()-d1.getMonth();if(d2.getDate()<d1.getDate())m--;if(m<1){const dd=Math.max(0,Math.round((d2-d1)/864e5));return dd+' day'+(dd===1?'':'s')}const y=Math.floor(m/12),mm=m%12;return (y?y+'y ':'')+(mm?mm+'m':'').trim()}
 let iT='Equities',ied=null,isel='',IDN=[];
 const itIcon=t=>(ITYPES.find(x=>x[0]===(TMAP[t]||t))||ITYPES[ITYPES.length-1])[1];
-const ICOL={'Fixed deposits':'#f0cf7e',Crypto:'#d0743f',Gold:'#c49a2c',Equities:'#a39276',ETFs:'#d9c49a','Mutual funds':'#8a6630',Bonds:'#6f6a60',Silver:'#bfc3c8','Real estate':'#a8492a','Retirement (CPF/SRS)':'#e6b06a','Cash & savings':'#8f8a5e','Insurance (ILP)':'#7c6650',Other:'#5a554c'};
+const ICOL={'Fixed deposits':'#3fb68b',Crypto:'#e07b45',Gold:'#f2d16b',Equities:'#5b8def',ETFs:'#3cb8c4','Mutual funds':'#a77be8',Bonds:'#8fa3bd',Silver:'#c9ced6','Real estate':'#e0566b','Retirement (CPF/SRS)':'#4fa3d1','Cash & savings':'#6fcf97','Insurance (ILP)':'#c46ea0',Other:'#7d7468'};
 const itColor=t=>ICOL[t]||(i=>`hsl(${Math.round((i*137.508+200)%360)} 62% 52%)`)(Math.max(0,ITYPES.findIndex(x=>x[0]===t)));
 const itile=(t,sm)=>`<span class="tile${sm?' sm':''}" style="--c:${itColor(t)}"><span class="ic">${esc(itIcon(t))}</span></span>`;
 let view='home',pmode='month',anc=new Date(),sel='',q='',ft='',fcf='',col=null,mode='',ed=null,fT='exp',fC='',fP='Card',DN=[];
@@ -775,7 +775,7 @@ const ymOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
 const mName=(ym,o={month:'long',year:'numeric'})=>{const [y,m]=ym.split('-');return new Date(+y,+m-1,1).toLocaleDateString(undefined,o)};
 const cats=t=>(t==='inc'?INC:EXP).concat((S.cats||[]).filter(x=>x.t===t).map(x=>[x.n,x.i||'label']));
 function catIcon(n,t){const b=BUILT.find(x=>x[0]===n);if(b)return b[1];const c=(S.cats||[]).find(x=>x.n===n);return c?c.i||'label':(t==='inc'?'add_card':'label')}
-const LUX=['#e3b04b','#cf7f55','#cdbb8e','#a8643f','#eccf9a','#8f6f45','#d49b94','#a79f8a','#f2dc95','#b98a3e','#c98f6a','#9a8a5c','#e7b59b','#7d7468','#dcc7a8','#a0553a'];
+const LUX=['#e3b04b','#5b8def','#3fb68b','#e0566b','#a77be8','#3cb8c4','#e07b45','#cfd6e2','#a9bd4f','#8fa3bd','#d9c29a','#7f86e8','#f5a3c7','#6fcf97','#c9a46b','#4fa3d1'];
 function catColor(n){let i=BNAMES.indexOf(n);if(i<0){i=40;for(const ch of n)i=(i*31+ch.charCodeAt(0))%997}return LUX[i%LUX.length]}
 const sum=a=>a.reduce((s,e)=>s+toB(e),0);
 function per(m=pmode,a=anc){
