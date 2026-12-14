@@ -1,6 +1,6 @@
 {
- "name": "Ledger — Expense tracker",
- "short_name": "Ledger",
+ "name": "Money \u2014 Expenses & investments",
+ "short_name": "Money",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
